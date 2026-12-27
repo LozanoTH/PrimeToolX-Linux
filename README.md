@@ -29,7 +29,7 @@ motores de código abierto.
 - Paquetes del sistema: `tk` + `libusb` + `usbutils`
 - Rutas de motores externos (configurables por variables de entorno):
   - `/opt/mtkclient/mtk.py` (mtkclient) con su venv `/opt/mtkvenv`
-  - `/opt/edl/edl.py` (herramienta edl) con python del proyecto
+  - `/opt/edl/edl.py` (herramienta edl) con su venv `/opt/edlvenv`
 
 ## Instalación
 
@@ -47,10 +47,14 @@ python3 -m venv .venv
 ./.venv/bin/pip install -r requirements.txt
 
 # motores de código abierto (una vez):
-sudo python3 -m venv /opt/mtkvenv
-sudo /opt/mtkvenv/bin/pip install pyusb pycryptodomex
 sudo git clone --depth 1 https://github.com/bkerler/mtkclient /opt/mtkclient
 sudo git clone --depth 1 https://github.com/bkerler/edl /opt/edl
+
+# cada motor en su propio venv, con sus dependencias completas:
+sudo python3 -m venv /opt/mtkvenv
+sudo /opt/mtkvenv/bin/pip install -r /opt/mtkclient/requirements.txt
+sudo python3 -m venv /opt/edlvenv
+sudo /opt/edlvenv/bin/pip install -r /opt/edl/requirements.txt
 ```
 
 Opcional — **datos propietarios**: para operar sobre modelos con DA propio
@@ -71,7 +75,7 @@ Las rutas de los motores se pueden redefinir sin tocar el código:
 ```bash
 export PRIMETOOLX_MTK_PYTHON=/usr/bin/python3
 export PRIMETOOLX_MTK_SCRIPT=/opt/mtkclient/mtk.py
-export PRIMETOOLX_EDL_PYTHON=/usr/bin/python3
+export PRIMETOOLX_EDL_PYTHON=/opt/edlvenv/bin/python
 export PRIMETOOLX_EDL_SCRIPT=/opt/edl/edl.py
 ./run.sh
 ```

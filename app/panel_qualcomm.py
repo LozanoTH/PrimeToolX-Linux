@@ -126,7 +126,8 @@ class PanelQualcomm(ctk.CTkFrame):
         loader = config.preparar_loader(self.modelo_actual.get('loader'))
         cmd = self.motor.construir_comando("printgpt", loader)
         if not self.motor.accion_disponible():
-            self._log("[ERROR] edl no está instalado. Corre: cd /opt/edl && pip install -r requirements.txt")
+            self._log("[ERROR] edl no está instalado. Corre: ./scripts/setup.sh  "
+                      "(o: sudo /opt/edlvenv/bin/pip install -r /opt/edl/requirements.txt)")
             return
         self._log("[INFO] Qualcomm EDL requiere el dispositivo en modo EDL (9008) o Sahara.")
         self.boton_ejecutar.configure(state="disabled")
