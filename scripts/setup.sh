@@ -32,7 +32,12 @@ fi
 # mtkclient en su propio venv (usa USB con libusb)
 sudo python3 -m venv /opt/mtkvenv
 sudo /opt/mtkvenv/bin/pip install --upgrade pip
-sudo /opt/mtkvenv/bin/pip install pyusb pycryptodomex
+sudo /opt/mtkvenv/bin/pip install -r /opt/mtkclient/requirements.txt
+
+# edl en su propio venv
+sudo python3 -m venv /opt/edlvenv
+sudo /opt/edlvenv/bin/pip install --upgrade pip
+sudo /opt/edlvenv/bin/pip install -r /opt/edl/requirements.txt
 
 echo "==> Permisos USB (udev):"
 sudo tee /etc/udev/rules.d/99-primetoolx.rules <<'EOF'

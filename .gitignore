@@ -7,9 +7,8 @@ __pycache__/
 # Datos extraídos / temporales en tiempo de ejecución
 cache/
 data/*.cache.json
-
-# Scripts de ejecución locales
-run.sh
+.state
+hwparam.json
 *.log
 
 # Configuración local

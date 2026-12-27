@@ -8,7 +8,7 @@ import shlex
 # (p. ej.: PRIMETOOLX_MTK_PYTHON=/usr/bin/python3).
 MTK_PYTHON = os.environ.get("PRIMETOOLX_MTK_PYTHON", "/opt/mtkvenv/bin/python")
 MTK_SCRIPT = os.environ.get("PRIMETOOLX_MTK_SCRIPT", "/opt/mtkclient/mtk.py")
-EDL_PYTHON = os.environ.get("PRIMETOOLX_EDL_PYTHON", "/usr/bin/python3")
+EDL_PYTHON = os.environ.get("PRIMETOOLX_EDL_PYTHON", "/opt/edlvenv/bin/python")
 EDL_SCRIPT = os.environ.get("PRIMETOOLX_EDL_SCRIPT", "/opt/edl/edl.py")
 
 class MotorMtk:
@@ -81,9 +81,6 @@ class MotorMtk:
             except Exception:
                 self.proc.terminate()
 
-
-EDL_PYTHON = os.environ.get("PRIMETOOLX_EDL_PYTHON", "/usr/bin/python3")
-EDL_SCRIPT = os.environ.get("PRIMETOOLX_EDL_SCRIPT", "/opt/edl/edl.py")
 
 class MotorEDL:
     """Ejecuta la herramienta edl nativa para Qualcomm/Samsung EDL Mode."""
